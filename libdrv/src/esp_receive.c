@@ -37,9 +37,6 @@
 /*                               Includes                                     */
 /*============================================================================*/
 #include <stdint.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
 #include <errno.h>
 #include "libzxn.h"
 #include "libuart.h"
