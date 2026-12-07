@@ -116,8 +116,9 @@ const errentry_t g_tErrTable[] =
   /* ---------------- APPLICATION SPECIFIC ----------------------- */
   {EBREAK,      "D BREAK - no repea"        "\xF4"}, /* 't' | 0x80 */
   {ETIMEOUT,    "timeout erro"              "\xF2"}, /* 'r' | 0x80 */
+  {EUNKNOWN,    "unknown erro"              "\xF2"}, /* 'r' | 0x80 */
   /* ---------------- END-OF-LIST -------------------------------- */
-  {END_OF_LIST, "unknown erro"              "\xF2"}  /* 'r' | 0x80 */
+  {END_OF_LIST, "invalid erro"              "\xF2"}  /* 'r' | 0x80 */
 };
 
 /*============================================================================*/

@@ -51,15 +51,15 @@ Version information of the library
 */
 #define ZXN_VERSION_MAJOR       0
 #define ZXN_VERSION_MINOR       0
-#define ZXN_VERSION_PATCH       7
+#define ZXN_VERSION_PATCH       9
 #define ZXN_PRODUCTNAME_STR     "libzxn"
 #define ZXN_COMPANYNAME_STR     "STZ Engineering"
-#define ZXN_LEGALCOPYRIGHT_STR  "\x7F 2025 " ZXN_COMPANYNAME_STR
+#define ZXN_LEGALCOPYRIGHT_STR  "\x7F 2026 " ZXN_COMPANYNAME_STR
 
 /*!
 Beginning of project specific error codes.
 */
-#define ERROR_SPECIFIC (0x0200)
+#define ERROR_SPECIFIC (/* 0x0200 */ 0x0020)
 
 /*!
 Error code: BREAK was pressed; abort execution
@@ -70,6 +70,11 @@ Error code: BREAK was pressed; abort execution
 Error code: Timeout in operation
 */
 #define ETIMEOUT (ERROR_SPECIFIC + 0x01)
+
+/*!
+Error code: Unknown error
+*/
+#define EUNKNOWN (ERROR_SPECIFIC + 0x02)
 
 #ifndef ERANGE
   /*!
@@ -406,6 +411,19 @@ size_t zxn_mem2hex(const void* const pData,
                    char_t* acBuffer,
                    size_t uiBufferSize,
                    uint8_t uiGrouping);
+/*!
+This function converts a two digit BCD value to a regular integer value.
+@param uiVal Two digit BCD value
+@return Converted integer value
+*/
+uint8_t zxn_bcd2bin(uint8_t uiVal) __z88dk_fastcall;
+
+/*!
+This function converts a integer value to a two digit BCD value.
+@param uiVal Integer value
+@return Converted two digit BCD value
+*/
+uint8_t zxn_bin2bcd(uint8_t uiVal) __z88dk_fastcall;
 
 /*============================================================================*/
 /*                               Implementierung                              */
